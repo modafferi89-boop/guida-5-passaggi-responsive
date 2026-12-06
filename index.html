@@ -653,15 +653,6 @@
       document.body.removeChild(linkTemp);
     }
 
-    function chiudiModaleEVaiAlConfronto() {
-      if (!leadInviatoEDownloadAvviato) return;
-      mostraSoloConfronto();
-      chiudiModale();
-      if (sezioneConfronto) {
-        sezioneConfronto.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
     function apriModuloGuida(origine, titolo) {
       origineInput.value = origine;
       titoloModale.textContent = titolo;
@@ -731,14 +722,13 @@
       avviaDownloadAutomatico();
       leadInviatoEDownloadAvviato = true;
       mostraSoloConfronto();
+      chiudiModale();
 
-      btnInvia.style.display = "none";
+      if (sezioneConfronto) {
+        sezioneConfronto.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
 
-      boxEsito.className = "esito show";
-      boxEsito.innerHTML =
-        "<strong>Perfetto, " + (nome || "ciao") + "!</strong> Il download della guida è stato avviato e ora nella pagina resta visibile solo la sezione <em>Valutiamo Insieme il Prossimo Passo</em>.<br /><br />" +
-        '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Vai a &quot;Valutiamo Insieme il Prossimo Passo&quot;</button>';
-
+      btnInvia.style.display = "block";
       btnInvia.disabled = false;
       btnInvia.textContent = "Sblocca e Scarica la Guida PDF";
     });
