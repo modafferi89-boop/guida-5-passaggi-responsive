@@ -116,6 +116,11 @@
       color: var(--ink-dark);
     }
 
+    body.stato-confronto .hero,
+    body.stato-confronto .info-box {
+      display: none;
+    }
+
     .grid-groups {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -631,6 +636,7 @@
 
     function mostraSoloConfronto() {
       if (!leadInviatoEDownloadAvviato) return;
+      document.body.classList.add("stato-confronto");
       if (colonnaGuida) {
         colonnaGuida.style.display = "none";
       }
