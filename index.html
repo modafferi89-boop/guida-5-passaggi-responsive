@@ -612,7 +612,7 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxg-rmv5nIXm0SuEb9ycnXt1G6NG6_XbFEUaCqsh2VYXac0630QgFD0VQizwGkY98Vb/exec";
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxQRvE-MOEBQSAhSnp4w2uhptWgWCk_aKJE1axQozuMUML1HDljPU4p_N3h4K-c6ruI/exec";
     const URL_PDF_GUIDA = "Guida_Pratica_Didattica_Chitarra_Classica_5_Passaggi.pdf";
     const VERSIONE_INFORMATIVA = "v1.0-guida-5-passaggi";
 
@@ -678,6 +678,12 @@
 
     modale.addEventListener("click", function (e) {
       if (e.target === modale) chiudiModale();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modale.classList.contains("open")) {
+        chiudiModale();
+      }
     });
 
     form.addEventListener("submit", async function (e) {
